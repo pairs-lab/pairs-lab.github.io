@@ -915,9 +915,10 @@
   },
   {
     "id": "usgloc",
-    "title": "USGLoc: Uncertainty-Aware Semantic Visual Localization from 3D Gaussian Splatting",
+    "title": "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
     "authors": [
       "Thanh Nguyen Canh",
+      "Haolan Zhang",
       "Xiem HoangVan",
       "Nak Young Chong"
     ],
@@ -930,7 +931,7 @@
       "Gaussian splatting",
       "Computer vision"
     ],
-    "abstract": "A visual localizer should tell a robot where the camera is and how much to trust that answer, because the pose is fused into a Bayesian state estimator. Recent semantic 3D Gaussian Splatting (3DGS) localizers are accurate but return a single pose with no confidence, while uncertainty-aware mapping methods quantify map reliability but do not localize. We present USGLoc, an evidential localizer built on one principle: the map's own uncertainty drives every stage and survives to the output. Each primitive of an evidential semantic Gaussian map carries a Dempster-Shafer belief over open-vocabulary semantics with an explicit vacuity mass, and the query is encoded into the same space. Vacuity gates 2D-3D semantic matching, which turns retrieval ambiguity into a pose mixture; it gates the correspondences of a render-and-match correction; and it weights the rendering residual per pixel. A tempered Laplace approximation turns each refined hypothesis into a covariance, giving a Gaussian-mixture posterior on SE(3) that condenses to one Gaussian for a filter. Without an external pose prior, USGLoc localizes to 0.83 cm/0.26° on average on 7Scenes and 0.62 cm/0.26° on 12Scenes. The poses it trusts most are the most accurate in our comparison: 0.30 cm on its most-confident tenth of the 7Scenes queries, against 0.46 cm for a strong scene-coordinate baseline ranked by a PnP covariance. The tempered covariance is close to nominal at the 68% level and over-confident in the tails.",
+    "abstract": "Visual localization should estimate both camera pose and its uncertainty to enable principled fusion in Bayesian state estimators. Recent semantic 3D Gaussian Splatting (3DGS) localizers achieve high accuracy but return only point estimates, while uncertainty-aware mapping approaches quantify map reliability without performing localization. We present USGLoc, an evidential visual localizer that propagates map uncertainty throughout the localization pipeline and into the final pose estimate. USGLoc represents the environment with an evidential semantic Gaussian map, where each Gaussian stores a Dempster-Shafer belief over open-vocabulary semantics together with an explicit vacuity mass encoding epistemic uncertainty. Query observations are embedded in the same evidential space. Vacuity guides 2D-3D semantic matching, transforming retrieval ambiguity into multiple pose hypotheses, and further regulates correspondence selection and rendering residuals during pose refinement. A tempered Laplace approximation estimates the covariance of each refined hypothesis, producing a Gaussian-mixture posterior on SE(3) that is reduced to a single Gaussian for downstream filtering. Without an external pose prior, USGLoc achieves average localization errors of 0.83 cm/0.26° on 7Scenes and 0.62 cm/0.26° on 12Scenes. On the most confident queries in 7Scenes, USGLoc attains 0.30 cm positional error, outperforming a strong scene-coordinate baseline ranked by PnP covariance (0.46 cm). These results demonstrate that leveraging semantic map uncertainty improves both localization accuracy and pose uncertainty estimation.",
     "links": {
       "paper": "",
       "arxiv": "",
