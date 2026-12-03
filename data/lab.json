@@ -608,7 +608,8 @@
           "image": "images/people/tong.jpg"
         },
         {
-          "name": "Viet Ha Nguyen"
+          "name": "Viet Ha Nguyen",
+          "match_papers": false
         },
         {
           "name": "Tinh Dang"

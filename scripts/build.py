@@ -52,7 +52,8 @@ def name_key(name):
     return tuple(sorted(slugify(re.sub(r"([a-z])([A-Z])", r"\1 \2", name)).split("-")))
 
 
-MEMBERS = {name_key(n) for g in LAB["people"] for m in g["members"] for n in [m["name"], *m.get("aliases", [])]}
+# "match_papers": false keeps a member with the same name as an outside author off that author's papers
+MEMBERS = {name_key(n) for g in LAB["people"] for m in g["members"] if m.get("match_papers", True) for n in [m["name"], *m.get("aliases", [])]}
 
 
 def route(slug, prefix):
@@ -702,7 +703,7 @@ def member_records():
     for g in LAB["people"]:
         for m in g["members"]:
             keys = {name_key(n) for n in [m["name"], *m.get("aliases", [])]}
-            papers = [p for p in PAPERS if keys & {name_key(a) for a in p["authors"]}]
+            papers = [p for p in PAPERS if keys & {name_key(a) for a in p["authors"]}] if m.get("match_papers", True) else []
             topics = [t for t, _ in Counter(t for p in papers for t in p["topics"]).most_common(3)]
             if m.get("bio"):
                 bio = m["bio"]
