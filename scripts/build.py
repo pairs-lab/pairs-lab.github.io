@@ -707,14 +707,18 @@ def member_records():
             if m.get("bio"):
                 bio = m["bio"]
             elif g["group"] == "Alumni":
-                bio = f'{m["name"]} is a former member of {LAB["short_name"]}' + (f', now at {m["note"]}.' if m.get("note") else ".")
+                bio = (f'{m["name"]} is a former member of {LAB["short_name"]}' + (f', class of {m["year"]}' if m.get("year") else "")
+                       + (f', now at {m["note"]}.' if m.get("note") else "."))
             else:
                 bio = f'{m["name"]} is {"an" if g["role"][0] in "AEIOU" else "a"} {g["role"].lower()} at {LAB["short_name"]}, {LAB["affiliation"]["institution_short"]}.'
             if papers and not m.get("bio"):
                 words = [" ".join(w if w[:2].isupper() else w.lower() for w in t.split()) for t in topics]
                 listed = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
                 bio += f' {len(papers)} lab publication{"s" if len(papers) > 1 else ""} on {listed}.'
-            records.append({**m, "group": g["group"], "role": m.get("role") or g["role"], "slug": slugify(m["name"]), "papers": papers,
+            role = m.get("role") or g["role"]
+            if g["group"] == "Alumni" and m.get("year"):
+                role += f' · Class of {m["year"]}'  # "year": the year the member left the lab
+            records.append({**m, "group": g["group"], "role": role, "slug": slugify(m["name"]), "papers": papers,
                             "bio_text": bio, "image": m.get("image") or "images/people/default.svg"})
     return records
 

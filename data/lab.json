@@ -606,6 +606,15 @@
         {
           "name": "Tong Nguyen Van",
           "image": "images/people/tong.jpg"
+        },
+        {
+          "name": "Viet Ha Nguyen"
+        },
+        {
+          "name": "Tinh Dang"
+        },
+        {
+          "name": "Minh Duong Le"
         }
       ],
       "role": "Undergraduate Student"
@@ -616,24 +625,33 @@
         {
           "name": "Hoang Ngo Huy",
           "image": "images/people/hoang.jpg",
-          "note": "Vin Robotics"
+          "note": "Vin Robotics",
+          "year": 2025
         },
         {
           "name": "Dang Minh Bui",
           "image": "images/people/dang.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=_FX7gOEAAAAJ",
-          "note": "UET-VNU"
+          "note": "UET-VNU",
+          "year": 2025
         },
         {
           "name": "Thien Nguyen Duc",
           "image": "images/people/thien.jpg",
-          "note": "Samsung SDV"
+          "note": "Samsung SDV",
+          "year": 2025
         },
         {
-          "name": "Quan Nguyen"
+          "name": "Quan Nguyen",
+          "year": 2025
         },
         {
-          "name": "Kien Hoang Van"
+          "name": "Kien Hoang Van",
+          "year": 2025
+        },
+        {
+          "name": "Hoang Kim Truong",
+          "year": 2025
         }
       ],
       "role": "Alumni"
