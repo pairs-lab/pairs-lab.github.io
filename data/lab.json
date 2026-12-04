@@ -612,7 +612,8 @@
           "match_papers": false
         },
         {
-          "name": "Tinh Dang"
+          "name": "Tinh Dang",
+          "image": "images/people/tinh.jpg"
         },
         {
           "name": "Minh Duong Le"
@@ -652,7 +653,8 @@
         },
         {
           "name": "Hoang Kim Truong",
-          "year": 2025
+          "year": 2025,
+          "image": "images/people/truong.jpg"
         }
       ],
       "role": "Alumni"
