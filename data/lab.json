@@ -544,21 +544,24 @@
       "group": "Master Students",
       "members": [
         {
-          "name": "Pham Thi My Le",
-          "image": "images/people/le.jpg",
-          "aliases": [
-            "My Le Pham"
-          ]
-        },
-        {
           "name": "Quoc Bao Nguyen",
           "image": "images/people/bao.jpg",
-          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=ZrIP6fgAAAAJ"
+          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=ZrIP6fgAAAAJ",
+          "grade": "M2"
         },
         {
           "name": "Manh Do Duc",
           "image": "images/people/manh.jpg",
-          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=Hj01OC4AAAAJ"
+          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=Hj01OC4AAAAJ",
+          "grade": "M2"
+        },
+        {
+          "name": "Pham Thi My Le",
+          "image": "images/people/le.jpg",
+          "aliases": [
+            "My Le Pham"
+          ],
+          "grade": "M1"
         }
       ],
       "role": "Master's Student"
@@ -590,27 +593,61 @@
             "scholar": "https://scholar.google.com/citations?user=YUrt870AAAAJ&hl=en",
             "orcid": "https://orcid.org/0009-0003-4442-9271",
             "github": "https://github.com/TranThang27"
-          }
+          },
+          "grade": "E4"
         },
         {
           "name": "Phuc Dinh Van",
           "image": "images/people/phuc.jpg",
-          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=nKX07A4AAAAJ"
+          "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=nKX07A4AAAAJ",
+          "grade": "E4"
         },
         {
           "name": "Tong Nguyen Van",
-          "image": "images/people/tong.jpg"
+          "image": "images/people/tong.jpg",
+          "grade": "E4"
+        },
+        {
+          "name": "Uong Gia Huy",
+          "grade": "E4"
         },
         {
           "name": "Viet Ha Nguyen",
-          "match_papers": false
+          "match_papers": false,
+          "grade": "B3"
+        },
+        {
+          "name": "Minh Duong Le",
+          "grade": "E3"
+        },
+        {
+          "name": "Hoang Phuoc Sang",
+          "grade": "B3"
+        },
+        {
+          "name": "Duong Duc Chi",
+          "grade": "E3"
         },
         {
           "name": "Tinh Dang",
-          "image": "images/people/tinh.jpg"
+          "image": "images/people/tinh.jpg",
+          "grade": "B2"
         },
         {
-          "name": "Minh Duong Le"
+          "name": "Nguyen Kim Hieu",
+          "grade": "E2"
+        },
+        {
+          "name": "Nguyen Van Duy",
+          "grade": "E2"
+        },
+        {
+          "name": "Do Duc Tan",
+          "grade": "E2"
+        },
+        {
+          "name": "Dong Duy Chien",
+          "grade": "E2"
         }
       ],
       "role": "Undergraduate Student"
@@ -726,7 +763,8 @@
     }
   ],
   "student_awards": {
-    "title": "Student Research Competition, VNU-University of Engineering and Technology",
+    "title": "Student Research Competition",
+    "host": "VNU-UET",
     "items": [
       "Second place, 2026",
       "Third place, 2025",

@@ -270,6 +270,29 @@ pre { overflow-x: auto; margin: 8px 0 0; padding: 12px; border-radius: 6px; back
 .awards li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 10px; border: 1px solid var(--award-line); border-radius: 999px; color: var(--award-ink); background: var(--award-bg); font-size: 0.82rem; font-weight: 650; }
 .awards svg { flex: none; }
 .profile .awards { justify-content: flex-start; margin: 2px 0 14px; }
+/* Members page: student awards by year (counts on top, one card per year) */
+.awards-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
+.awards-head h2 { margin-bottom: 6px; }
+.awards-intro { max-width: 60ch; margin: 0; color: var(--text); }
+.award-stats { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.award-stats p { display: grid; align-content: start; margin: 0; }
+.award-stats strong { color: var(--ink); font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.award-stats span { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.award-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 24px; }
+.award-year { padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.award-year h3 { margin: 0 0 14px; color: var(--accent); font-size: 1.35rem; font-weight: 800; }
+.award-year ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.award-year li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+.award-icon { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--award-line); border-radius: 50%; color: var(--award-ink); background: var(--award-bg); }
+.award-icon svg { width: 16px; height: 16px; }
+.award-year b { display: block; color: var(--ink); font-size: 0.95rem; line-height: 1.3; }
+.award-who { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+.award-who a { font-weight: 650; }
+@media (max-width: 600px) {
+  .award-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; width: 100%; }
+  .award-stats strong { font-size: 1.9rem; }
+  .award-stats span { font-size: 0.78rem; }
+}
 .profile-link { display: inline-flex; gap: 4px; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
 
 /* JS on: coverflow ring */

@@ -701,6 +701,18 @@ def a_or_an(words):
     return ("an " if words[:1].upper() in "AEIOU" else "a ") + words
 
 
+GRADE_LEVEL = {"D": "PhD", "M": "Master's", "E": "Engineering", "B": "Bachelor's"}  # E: engineer program, B: bachelor program
+ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"]
+
+
+def member_role(m, g):
+    """Role line; "grade": "M1" gives "First-year Master's Student" (alumni have no grade)."""
+    grade = re.fullmatch(r"([DMEB])([1-6])", m.get("grade", ""))
+    if grade:
+        return f'{ORDINALS[int(grade[2]) - 1]}-year {GRADE_LEVEL[grade[1]]} Student'
+    return m.get("role") or g["role"]
+
+
 def member_records():
     """Flatten people groups and add slug, role, papers and a factual default bio.
     A person may be listed twice, e.g. a master's student who is also a Robotics Engineer alumnus: both cards
@@ -715,7 +727,7 @@ def member_records():
             if g["group"] == "Alumni":
                 s.setdefault("alumni", m)
             else:
-                s.setdefault("current", m.get("role") or g["role"])
+                s.setdefault("current", member_role(m, g))
     records, seen = [], set()
     for g in LAB["people"]:
         for m in g["members"]:
@@ -725,7 +737,7 @@ def member_records():
             keys = {name_key(n) for n in [m["name"], *m["aliases"]]}
             papers = [p for p in PAPERS if keys & {name_key(a) for a in p["authors"]}] if m.get("match_papers", True) else []
             topics = [t for t, _ in Counter(t for p in papers for t in p["topics"]).most_common(3)]
-            role = m.get("role") or g["role"]
+            role = member_role(m, g)
             alum = s.get("alumni", {})
             grad = f'{a_or_an(alum["degree"])} in {alum["year"]}' if alum.get("degree") and alum.get("year") else ""  # "a Robotics Engineer in 2024"
             if m.get("bio"):
@@ -759,6 +771,49 @@ AWARD_ICON = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" strok
 def awards_list(r):
     return (f'<ul class="awards" aria-label="Awards">{"".join(f"<li>{AWARD_ICON}{esc(a)}</li>" for a in r["awards"])}</ul>'
             if r.get("awards") else "")
+
+
+TROPHY_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+               'stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3"/>'
+               '<path d="M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 14v6"/><path d="M8 20h8"/></svg>')
+AWARD_ORDER = {"Valedictorian": 0, "Best Thesis Award": 1}
+
+
+def and_join(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def awards_board(records):
+    """Student awards on the Members page, by year: members' graduation awards ("awards": "Valedictorian 2026")
+    and the lab's competition prizes (student_awards). Counts on top, one card per year."""
+    won, seen = {}, set()
+    for r in records:
+        if r["slug"] not in seen:  # a person listed twice shares one awards list
+            seen.add(r["slug"])
+            for a in r["awards"]:
+                title, year = re.fullmatch(r"(.+) (\d{4})", a).groups()
+                won.setdefault((int(year), title), []).append(f'<a href="{esc(r["slug"])}/">{esc(r["name"])}</a>')
+    comp = LAB["student_awards"]
+    prizes = [(int(y), place) for place, y in (re.fullmatch(r"(.+), (\d{4})", x).groups() for x in comp["items"])]
+
+    def row(icon, title, who):
+        return f'<li><span class="award-icon">{icon}</span><span><b>{esc(title)}</b><span class="award-who">{who}</span></span></li>'
+
+    cards = ""
+    for y in sorted({y for y, _ in won} | {y for y, _ in prizes}, reverse=True):
+        rows = [row(AWARD_ICON, t, and_join(names)) for (yy, t), names in sorted(won.items(), key=lambda kv: AWARD_ORDER.get(kv[0][1], 9)) if yy == y]
+        rows += [row(TROPHY_ICON, comp["title"], f'{esc(place)}, {esc(comp["host"])}') for yy, place in prizes if yy == y]
+        cards += f'<article class="award-year"><h3>{y}</h3><ul>{"".join(rows)}</ul></article>'
+    counts = Counter()
+    for (_, t), names in won.items():
+        counts[t] += len(names)
+    stats = [(n, t) for t, n in sorted(counts.items(), key=lambda kv: AWARD_ORDER.get(kv[0], 9))] + [(len(prizes), "Competition prize")]
+    stats = "".join(f'<p><strong>{n}</strong><span>{esc(t[0] + t[1:].lower())}{"s" if n != 1 else ""}</span></p>' for n, t in stats)
+    return (f'<section class="notice awards-board" aria-labelledby="student-awards"><div class="awards-head"><div>'
+            f'<p class="kicker">Recognition</p><h2 id="student-awards">Student awards</h2>'
+            f'<p class="awards-intro">Graduation awards of our members and prizes at the {esc(comp["title"])} of {esc(comp["host"])}.</p></div>'
+            f'<div class="award-stats">{stats}</div></div><div class="award-years">{cards}</div>'
+            f'<a class="text-link" href="../join/">Join the lab {ARROW}</a></section>')
 
 
 def carousel(records, label, prefix, profiles=True):
@@ -802,7 +857,6 @@ def people():
         rings += (f'<section class="member-group" id="group-{slugify(g["group"])}"><div class="panel-heading">'
                   f'<p class="kicker">0{n} / {esc(g["group"])}</p><h2>{esc(g["group"])}</h2></div>'
                   f'{carousel(members, LAB["short_name"] + " " + g["group"].lower(), "../")}</section>')
-    awards = LAB["student_awards"]
     body = f'''<section class="members-page"><div class="shell">
 <header class="members-intro"><h1>Members</h1><p>Meet the staff, students and alumni of {esc(LAB["short_name"])}.</p></header>
 <div class="member-tabs" role="tablist" aria-label="Choose directory">
@@ -817,7 +871,7 @@ def people():
 <div class="panel-heading"><p class="kicker">Former members</p><h2>Alumni</h2></div>
 {carousel(alumni, LAB["short_name"] + " alumni", "../")}
 </section>
-<section class="notice"><h2>Student awards</h2><p>{esc(awards["title"])}:</p><ul>{"".join(f"<li>{esc(x)}</li>" for x in awards["items"])}</ul><a class="text-link" href="../join/">Join the lab {ARROW}</a></section>
+{awards_board(records)}
 </div></section>'''
     render("people", "Members", "Faculty, students and alumni of PAIRS Lab.", body)
     for r in records:
