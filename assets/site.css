@@ -20,6 +20,9 @@
   --figure-bg: #ffffff;
   --header-bg: rgba(255, 255, 255, 0.95);
   --on-accent: #ffffff;
+  --award-ink: #7a4f00;
+  --award-bg: #fff4d6;
+  --award-line: #f1d58f;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
 
@@ -42,6 +45,9 @@ html[data-theme="dark"] {
   --header-bg: rgba(28, 28, 29, 0.95);
   --dark: #141415;
   --on-accent: #1c1c1d;
+  --award-ink: #f3cf73;
+  --award-bg: rgba(243, 207, 115, 0.1);
+  --award-line: rgba(243, 207, 115, 0.35);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 html[data-theme="dark"] .status { color: #f3d37a; background: #3a2f0d; }
@@ -259,6 +265,11 @@ pre { overflow-x: auto; margin: 8px 0 0; padding: 12px; border-radius: 6px; back
 .carousel-lead-title span { color: var(--ink); }
 .carousel-lead-title { color: var(--accent-strong); }
 .carousel-bio { max-width: 70ch; margin: 0 auto 12px; color: var(--text); }
+/* awards (valedictorian, best thesis): gold pills under the name */
+.awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.awards li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 10px; border: 1px solid var(--award-line); border-radius: 999px; color: var(--award-ink); background: var(--award-bg); font-size: 0.82rem; font-weight: 650; }
+.awards svg { flex: none; }
+.profile .awards { justify-content: flex-start; margin: 2px 0 14px; }
 .profile-link { display: inline-flex; gap: 4px; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
 
 /* JS on: coverflow ring */

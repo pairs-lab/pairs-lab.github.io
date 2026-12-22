@@ -230,7 +230,9 @@
       carousels.forEach(function (c) {
         c.cards.forEach(function (card, i) {
           var role = c.details[i].querySelector(".carousel-role, .carousel-lead-title span");
-          people.push({ name: card.getAttribute("aria-label").replace(/^Show /, ""), role: role ? role.textContent.replace(/:$/, "") : "",
+          var name = card.getAttribute("aria-label").replace(/^Show /, "");
+          if (people.some(function (p) { return p.name === name; })) return;  // a student who is also an alumnus is listed once
+          people.push({ name: name, role: role ? role.textContent.replace(/:$/, "") : "",
             img: card.querySelector("img").getAttribute("src"), slug: c.details[i].id });
         });
       });

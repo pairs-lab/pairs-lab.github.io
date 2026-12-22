@@ -564,29 +564,23 @@
       "role": "Master's Student"
     },
     {
-      "group": "Undergraduate Students",
+      "group": "Research Assistants",
       "members": [
-        {
-          "name": "Nguyen Duc Khanh Huyen",
-          "image": "images/people/huyen.jpg"
-        },
-        {
-          "name": "Nguyen Van Bang",
-          "image": "images/people/bang.jpg"
-        },
         {
           "name": "Tuan Thanh Tran",
           "image": "images/people/tuan-2026.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=KPCDoNsAAAAJ"
         },
         {
-          "name": "Duong Vu Viet Thang",
-          "image": "images/people/thang.jpg"
-        },
-        {
-          "name": "Dinh Manh Quan",
-          "image": "images/people/quan.jpg"
-        },
+          "name": "Nguyen Van Bang",
+          "image": "images/people/bang.jpg"
+        }
+      ],
+      "role": "Research Assistant"
+    },
+    {
+      "group": "Undergraduate Students",
+      "members": [
         {
           "name": "Thang Tran Viet",
           "image": "images/people/thang-2.jpg",
@@ -625,36 +619,104 @@
       "group": "Alumni",
       "members": [
         {
+          "name": "Nguyen Duc Khanh Huyen",
+          "image": "images/people/huyen.jpg",
+          "degree": "Robotics Engineer",
+          "year": 2026
+        },
+        {
+          "name": "Nguyen Van Bang",
+          "degree": "Robotics Engineer",
+          "year": 2026
+        },
+        {
+          "name": "Tuan Thanh Tran",
+          "degree": "Robotics Engineer",
+          "year": 2026,
+          "awards": [
+            "Best Thesis Award 2026"
+          ]
+        },
+        {
+          "name": "Duong Vu Viet Thang",
+          "image": "images/people/thang.jpg",
+          "degree": "Robotics Engineer",
+          "year": 2026
+        },
+        {
+          "name": "Dinh Manh Quan",
+          "image": "images/people/quan.jpg",
+          "degree": "Robotics Engineer",
+          "year": 2026
+        },
+        {
+          "name": "Hoang Viet Anh",
+          "degree": "Robotics Engineer",
+          "year": 2026
+        },
+        {
+          "name": "Lam Viet Anh",
+          "degree": "Robotics Engineer",
+          "year": 2026,
+          "awards": [
+            "Valedictorian 2026"
+          ]
+        },
+        {
           "name": "Hoang Ngo Huy",
           "image": "images/people/hoang.jpg",
           "note": "Vin Robotics",
-          "year": 2025
+          "year": 2025,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Dang Minh Bui",
           "image": "images/people/dang.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=_FX7gOEAAAAJ",
           "note": "UET-VNU",
-          "year": 2025
+          "year": 2025,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Thien Nguyen Duc",
           "image": "images/people/thien.jpg",
           "note": "Samsung SDV",
-          "year": 2025
+          "year": 2025,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Quan Nguyen",
-          "year": 2025
+          "year": 2025,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Kien Hoang Van",
-          "year": 2025
+          "year": 2025,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Hoang Kim Truong",
           "year": 2025,
-          "image": "images/people/truong.jpg"
+          "image": "images/people/truong.jpg",
+          "degree": "Robotics Engineer"
+        },
+        {
+          "name": "Pham Thi My Le",
+          "degree": "Robotics Engineer",
+          "year": 2025,
+          "awards": [
+            "Valedictorian 2025",
+            "Best Thesis Award 2025"
+          ]
+        },
+        {
+          "name": "Manh Do Duc",
+          "degree": "Robotics Engineer",
+          "year": 2024,
+          "awards": [
+            "Valedictorian 2024",
+            "Best Thesis Award 2024"
+          ]
         }
       ],
       "role": "Alumni"

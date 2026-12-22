@@ -319,7 +319,7 @@ def org_jsonld():
 
 def seo_files():
     """sitemap.xml and robots.txt, rebuilt with the site."""
-    pages = [s for s, _ in PAGES] + ["projects/strike-robot"] + [f'people/{slugify(m["name"])}' for g in LAB["people"] for m in g["members"]]
+    pages = [s for s, _ in PAGES] + ["projects/strike-robot"] + list(dict.fromkeys(f'people/{slugify(m["name"])}' for g in LAB["people"] for m in g["members"]))
     today = datetime.date.today().isoformat()
     urls = "".join(f'<url><loc>{LAB["site_url"]}{p + "/" if p else ""}</loc><lastmod>{today}</lastmod></url>' for p in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
@@ -697,31 +697,68 @@ def news():
 
 # ---------- people ----------
 
+def a_or_an(words):
+    return ("an " if words[:1].upper() in "AEIOU" else "a ") + words
+
+
 def member_records():
-    """Flatten people groups and add slug, role, papers and a factual default bio."""
-    records = []
+    """Flatten people groups and add slug, role, papers and a factual default bio.
+    A person may be listed twice, e.g. a master's student who is also a Robotics Engineer alumnus: both cards
+    share one profile page, and the photo, links, aliases and awards of either entry."""
+    shared = {}
     for g in LAB["people"]:
         for m in g["members"]:
-            keys = {name_key(n) for n in [m["name"], *m.get("aliases", [])]}
+            s = shared.setdefault(slugify(m["name"]), {"awards": [], "aliases": []})
+            s.update({k: m[k] for k in ("image", "url", "links") if m.get(k) and k not in s})
+            for k in ("awards", "aliases"):
+                s[k] += [x for x in m.get(k, []) if x not in s[k]]
+            if g["group"] == "Alumni":
+                s.setdefault("alumni", m)
+            else:
+                s.setdefault("current", m.get("role") or g["role"])
+    records, seen = [], set()
+    for g in LAB["people"]:
+        for m in g["members"]:
+            slug = slugify(m["name"])
+            s = shared[slug]
+            m = {**{k: v for k, v in s.items() if k in ("image", "url", "links")}, **m, "awards": s["awards"], "aliases": s["aliases"]}
+            keys = {name_key(n) for n in [m["name"], *m["aliases"]]}
             papers = [p for p in PAPERS if keys & {name_key(a) for a in p["authors"]}] if m.get("match_papers", True) else []
             topics = [t for t, _ in Counter(t for p in papers for t in p["topics"]).most_common(3)]
+            role = m.get("role") or g["role"]
+            alum = s.get("alumni", {})
+            grad = f'{a_or_an(alum["degree"])} in {alum["year"]}' if alum.get("degree") and alum.get("year") else ""  # "a Robotics Engineer in 2024"
             if m.get("bio"):
                 bio = m["bio"]
+            elif g["group"] == "Alumni" and s.get("current") and grad:
+                bio = f'{m["name"]} graduated as {grad} and continues at {LAB["short_name"]} as {a_or_an(s["current"].lower())}.'
             elif g["group"] == "Alumni":
-                bio = (f'{m["name"]} is a former member of {LAB["short_name"]}' + (f', class of {m["year"]}' if m.get("year") else "")
-                       + (f', now at {m["note"]}.' if m.get("note") else "."))
+                bio = (f'{m["name"]} is a former member of {LAB["short_name"]}'
+                       + (f' who graduated as {grad}' + (f' and is now at {m["note"]}.' if m.get("note") else ".") if grad else
+                          (f', class of {m["year"]}' if m.get("year") else "") + (f', now at {m["note"]}.' if m.get("note") else ".")))
             else:
-                bio = f'{m["name"]} is {"an" if g["role"][0] in "AEIOU" else "a"} {g["role"].lower()} at {LAB["short_name"]}, {LAB["affiliation"]["institution_short"]}.'
+                bio = (f'{m["name"]} is {a_or_an(role.lower())} at {LAB["short_name"]}, {LAB["affiliation"]["institution_short"]}'
+                       + (f', after graduating as {grad}.' if grad else "."))
             if papers and not m.get("bio"):
                 words = [" ".join(w if w[:2].isupper() else w.lower() for w in t.split()) for t in topics]
                 listed = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
                 bio += f' {len(papers)} lab publication{"s" if len(papers) > 1 else ""} on {listed}.'
-            role = m.get("role") or g["role"]
-            if g["group"] == "Alumni" and m.get("year"):
-                role += f' · Class of {m["year"]}'  # "year": the year the member left the lab
-            records.append({**m, "group": g["group"], "role": role, "slug": slugify(m["name"]), "papers": papers,
-                            "bio_text": bio, "image": m.get("image") or "images/people/default.svg"})
+            if g["group"] == "Alumni" and m.get("year"):  # "year": the graduation year, or the year the member left the lab
+                role += f' · {m["degree"]} {m["year"]}' if m.get("degree") else f' · Class of {m["year"]}'
+            anchor = slug if slug not in seen else f'{slug}-{slugify(g["group"])}'  # the second card of a person needs its own id
+            seen.add(slug)
+            records.append({**m, "group": g["group"], "role": role, "slug": slug, "anchor": anchor, "profile": anchor == slug,
+                            "papers": papers, "bio_text": bio, "image": m.get("image") or "images/people/default.svg"})
     return records
+
+
+AWARD_ICON = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg>')
+
+
+def awards_list(r):
+    return (f'<ul class="awards" aria-label="Awards">{"".join(f"<li>{AWARD_ICON}{esc(a)}</li>" for a in r["awards"])}</ul>'
+            if r.get("awards") else "")
 
 
 def carousel(records, label, prefix, profiles=True):
@@ -737,8 +774,8 @@ def carousel(records, label, prefix, profiles=True):
             heading = f'<p class="carousel-role">{esc(r["role"])}</p><h2>{esc(r["name"])}</h2>'
         more = f'<a class="profile-link" href="{esc(r["slug"])}/">View profile {EXT}</a>' if profiles else (
             f'<a class="profile-link" href="{esc(r["url"])}">Learn more {EXT}</a>' if r.get("url") else "")
-        details += (f'<article class="carousel-detail" id="{esc(r["slug"])}" data-detail>{heading}<p class="carousel-bio">{esc(r["bio_text"])}</p>'
-                    f'{more}</article>')
+        details += (f'<article class="carousel-detail" id="{esc(r.get("anchor", r["slug"]))}" data-detail>{heading}{awards_list(r)}'
+                    f'<p class="carousel-bio">{esc(r["bio_text"])}</p>{more}</article>')
     return (f'<div class="carousel" data-carousel tabindex="0" aria-roledescription="carousel" aria-label="{esc(label)}">'
             f'<div class="carousel-stage" data-stage>{cards}</div>'
             f'<button class="carousel-arrow carousel-prev" type="button" data-prev aria-label="Previous member">◀</button>'
@@ -784,7 +821,8 @@ def people():
 </div></section>'''
     render("people", "Members", "Faculty, students and alumni of PAIRS Lab.", body)
     for r in records:
-        profile(r)
+        if r["profile"]:  # one page per person, from their first (current) entry
+            profile(r)
 
 
 PROFILE_LINKS = [("website", "Personal website"), ("scholar", "Google Scholar"), ("orcid", "ORCID"), ("github", "GitHub")]
@@ -802,7 +840,7 @@ def profile(r):
     body = (f'<section class="profile"><div class="shell"><a class="back-link" href="../">← All members</a><div class="profile-grid">'
             f'<img class="profile-photo" src="{prefix}{esc(r["image"])}" alt="{esc(r["name"])}" width="280" height="280">'
             f'<div><p class="kicker">{esc(r["role"])}</p><h1>{esc(r["name"])}</h1>' + (f'<p class="muted">{esc(r["note"])}</p>' if r.get("note") else "")
-            + f'<p class="profile-bio">{esc(r["bio_text"])}</p><div class="tags">{topics}</div><div class="chips profile-links">{link}</div></div></div>{pubs}</div></section>')
+            + f'{awards_list(r)}<p class="profile-bio">{esc(r["bio_text"])}</p><div class="tags">{topics}</div><div class="chips profile-links">{link}</div></div></div>{pubs}</div></section>')
     render(f'people/{r["slug"]}', r["name"], r["bio_text"], body)
 
 
@@ -844,7 +882,7 @@ def main():
     if MASCOTS:
         mascots_page()
     seo_files()
-    print(f"Built {len(PAGES)} pages and {sum(len(g['members']) for g in LAB['people'])} member profiles from {len(PAPERS)} publications and {len(NEWS)} news items.")
+    print(f"Built {len(PAGES)} pages and {len({slugify(m['name']) for g in LAB['people'] for m in g['members']})} member profiles from {len(PAPERS)} publications and {len(NEWS)} news items.")
 
 
 if __name__ == "__main__":
