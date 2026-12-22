@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12",
+    "html": "Lab members joined <a href=\"https://rivf2026.org/\">RIVF 2026</a>, the 20th International Conference on Computing and Communication Technologies, at VinUniversity in Hanoi on 18–20 December 2026. The lab had four accepted papers there, on <a href=\"publications/#path-aware-frontier-uav-exploration\">path-aware frontier exploration for UAVs</a>, <a href=\"publications/#semantic-aware-uav-exploration\">semantic-aware UAV exploration</a>, <a href=\"publications/#uav-warehouse-inspection\">rack-to-bin UAV warehouse inspection</a> and <a href=\"publications/#multi-view-reflective-inspection\">multi-view reflective surface inspection</a>. See the photos in <a href=\"life/#rivf-2026\">Lab Life</a>."
+  },
+  {
     "date": "2026-10",
     "html": "Our paper <a href=\"publications/#bayesian-probabilistic-data-association\">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</a > has been accepted for publication in <a href=\"https://www.ieee-ras.org/publications/ra-l\">IEEE Robotics and Automation Letters (RA-L)</a >."
   },
