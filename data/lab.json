@@ -667,7 +667,10 @@
           "image": "images/people/hoang.jpg",
           "note": "Vin Robotics",
           "year": 2025,
-          "degree": "Robotics Engineer"
+          "degree": "Robotics Engineer",
+          "awards": [
+            "Best Thesis Award 2025"
+          ]
         },
         {
           "name": "Dang Minh Bui",
