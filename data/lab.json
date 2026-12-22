@@ -622,6 +622,7 @@
         },
         {
           "name": "Hoang Phuoc Sang",
+          "image": "images/people/sang.jpg",
           "grade": "B3"
         },
         {
@@ -688,6 +689,7 @@
         },
         {
           "name": "Hoang Viet Anh",
+          "image": "images/people/hoang-viet-anh.jpg",
           "degree": "Robotics Engineer",
           "year": 2026
         },
