@@ -663,16 +663,6 @@
           ]
         },
         {
-          "name": "Hoang Ngo Huy",
-          "image": "images/people/hoang.jpg",
-          "note": "Vin Robotics",
-          "year": 2025,
-          "degree": "Robotics Engineer",
-          "awards": [
-            "Best Thesis Award 2025"
-          ]
-        },
-        {
           "name": "Dang Minh Bui",
           "image": "images/people/dang.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=_FX7gOEAAAAJ",
@@ -684,11 +674,6 @@
           "name": "Thien Nguyen Duc",
           "image": "images/people/thien.jpg",
           "note": "Samsung SDV",
-          "year": 2025,
-          "degree": "Robotics Engineer"
-        },
-        {
-          "name": "Quan Nguyen",
           "year": 2025,
           "degree": "Robotics Engineer"
         },
@@ -711,6 +696,21 @@
             "Valedictorian 2025",
             "Best Thesis Award 2025"
           ]
+        },
+        {
+          "name": "Hoang Ngo Huy",
+          "image": "images/people/hoang.jpg",
+          "note": "Vin Robotics",
+          "year": 2024,
+          "degree": "Robotics Engineer",
+          "awards": [
+            "Best Thesis Award 2024"
+          ]
+        },
+        {
+          "name": "Quan Nguyen",
+          "year": 2024,
+          "degree": "Robotics Engineer"
         },
         {
           "name": "Manh Do Duc",
