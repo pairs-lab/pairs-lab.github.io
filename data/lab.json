@@ -544,6 +544,14 @@
       "group": "Master Students",
       "members": [
         {
+          "name": "Pham Thi My Le",
+          "image": "images/people/le.jpg",
+          "aliases": [
+            "My Le Pham"
+          ],
+          "grade": "M1"
+        },
+        {
           "name": "Quoc Bao Nguyen",
           "image": "images/people/bao.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=ZrIP6fgAAAAJ",
@@ -554,14 +562,6 @@
           "image": "images/people/manh.jpg",
           "url": "https://scholar.google.com.vn/citations?hl=en&authuser=1&user=Hj01OC4AAAAJ",
           "grade": "M2"
-        },
-        {
-          "name": "Pham Thi My Le",
-          "image": "images/people/le.jpg",
-          "aliases": [
-            "My Le Pham"
-          ],
-          "grade": "M1"
         }
       ],
       "role": "Master's Student"
